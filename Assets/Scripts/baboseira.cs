@@ -22,6 +22,10 @@ public class baboseira : MonoBehaviour
         {
             Debug.Log ("Meu pai pega as coroa e eu tenho esquizofrenia");
         }
+        else
+        {
+            Debug.Log("foda-se");
+        }
     }
 
     // Update is called once per frame

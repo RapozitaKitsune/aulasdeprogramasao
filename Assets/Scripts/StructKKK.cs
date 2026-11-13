@@ -181,6 +181,9 @@ public class StructKKK : MonoBehaviour
             {
                 Debug.Log("O item " + ItemAntigo + " foi trocado por " + EscudoQ.name);
             }
+
+            for (int j = 0; j < Inventario.Length; j++);
+
         }
     }
 
