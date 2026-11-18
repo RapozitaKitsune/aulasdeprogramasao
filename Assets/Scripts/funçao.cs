@@ -16,7 +16,7 @@ public class funçao : MonoBehaviour
         Debug.Log("Start executou");
 
         Aniversario(Nome, Idade);
-        Beep(3);
+        Beep(8);
 
     }
 

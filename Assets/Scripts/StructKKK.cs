@@ -8,7 +8,7 @@ public struct InventoryItem
     public ItemType Itemtype;
 }
 public class StructKKK : MonoBehaviour
-   
+
 {
     void Start()
     {
@@ -162,16 +162,16 @@ public class StructKKK : MonoBehaviour
         InventarioBroken[0] = EspadaQ;
         InventarioBroken[1] = EscudoQ;
 
-      int RandoItem = UnityEngine.Random.Range(0, Inventario.Length);
-      int RandoQUebra = UnityEngine.Random.Range(0,2);
+        int RandoItem = UnityEngine.Random.Range(0, Inventario.Length);
+        int RandoQUebra = UnityEngine.Random.Range(0, 2);
 
         string ItemAntigo = Inventario[RandoItem].name;
 
         Inventario[RandoItem] = InventarioBroken[RandoQUebra];
 
-     //basicamente. Depois de passar 10h escrevendo essa caralhada de item e atribuindo valores definidos no struct, eu enfiei tudo em 2 arrays
+        //basicamente. Depois de passar 10h escrevendo essa caralhada de item e atribuindo valores definidos no struct, eu enfiei tudo em 2 arrays
 
-      for(int i = 0; i < Inventario.Length; i++)
+        for (int i = 0; i < Inventario.Length; i++)
         {
             if (Inventario[i].name == EspadaQ.name)
             {
@@ -182,9 +182,54 @@ public class StructKKK : MonoBehaviour
                 Debug.Log("O item " + ItemAntigo + " foi trocado por " + EscudoQ.name);
             }
 
-            for (int j = 0; j < Inventario.Length; j++);
+            for (int j = 0; j < Inventario.Length; j++) ;
 
         }
+
+        // Crafting
+        // vai identificar o amount de dois itens e dizer se é ou não possivel craftar
+
+        // Espada de fogo
+        int AmountEspada = 0;
+        int AmountPena = 0;
+
+        for (int x = 0; x < Inventario.Length; x++)
+        {
+            if (Inventario[x].name == Sword.name)
+            {
+                AmountEspada += Inventario[x].amount;
+            }
+            if (Inventario[x].name == Phoenix.name)
+            {
+                AmountPena += Inventario[x].amount;
+            }
+        }
+        if (AmountEspada >= 1 && AmountPena >= 2)
+        {
+            Debug.Log("Você pode craftar: Espada flamejante");
+            AmountEspada -= 1;
+            AmountPena -= 2;
+        }
+        else
+        {
+            Debug.Log("Itens insuficientes para craftar: Espada flamejante");
+        }
+
+        for (int y = 0; y < Inventario.Length; y++)
+        {
+            if (Inventario[y].name == Sword.name)
+            {
+                 Inventario[y].amount -= 1;
+                Debug.Log(" Você atualmente possui " + Inventario[y].amount + " espadas no seu inventário");
+            }
+            if (Inventario[y].name == Phoenix.name)
+            {
+                Inventario[y].amount -= 1;
+                Debug.Log(" Você atualmente possui " + Inventario[y].amount + " penas de fênix no seu inventário");
+            }
+        }
+
+
     }
 
 
