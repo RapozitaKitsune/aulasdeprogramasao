@@ -1,5 +1,14 @@
 using UnityEngine;
 public enum ItemType { Weapon, Armor, Consumable};
+public enum CharRace { elf, human, tiefling};
+
+public struct CharStats
+{
+    public string charname;
+    public float health;
+    public CharRace race;
+    public int level;
+}
 public struct InventoryItem
 {
     public string name;
@@ -229,8 +238,19 @@ public class StructKKK : MonoBehaviour
             }
         }
 
+        CharStats[] Team = new CharStats[3];
+        Team[0] = new CharStats { charname = "Alice", level = 5, health = 100f, race = CharRace.elf };
+        Team[1] = new CharStats { charname = " Kallista", level = 8, health = 150f, race = CharRace.tiefling };
+        Team[2] = new CharStats { charname = "Wyll", level = 3, health = 75f, race = CharRace.human};
 
+        for(int C = 0; C < Team.Length; C++)
+        {
+           Debug.Log("nome: " + Team[C].charname + " Nível: " + Team[C].level + " HP: " + Team[C].health + " Raça: " + Team[C].race);
+        }
     }
+
+
+ 
 
 
     // Update is called once per frame
