@@ -1,18 +1,32 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 public class funçãocomstruct : MonoBehaviour
 {
     public enum CharRaces 
     {
-        elf;
-        human;
-        tiefling; 
-        halfelf;
-       gnome
+        elf,
+        human,
+        tiefling, 
+        halfelf,
+       githyanki
     
     }
 
-    public enum CharClass { bard, warlock, fighter, }
+    public enum CharClass { bard, warlock, fighter, sorcerer, druid, rogue, ranger }
+
+    public struct Charactersheet
+    {
+        public string name;
+        public float life;
+        public int strenght;
+        public int level;
+        public float mana;
+        public CharClass Cclass;
+        public CharRaces race;
+
+
+    }
 
     public struct InventarioItem
     {
@@ -23,8 +37,42 @@ public class funçãocomstruct : MonoBehaviour
         public float resaleprice;
 
     }
+
+    Charactersheet Initializecharacter(string name, int st, int lvl, float HP, CharRaces race, CharClass charClass)
+    {
+        Charactersheet result = new Charactersheet();
+        result.name = name;
+        result.strenght = st;
+        result.level = lvl;
+        result.life = HP;
+        result.race = race;
+        result.Cclass = charClass;
+
+        return result;
+    }
     void Start()
     {
+        Charactersheet Kallista = new Charactersheet();
+        Kallista.name = "Kallista";
+        Kallista.race = CharRaces.tiefling;
+        Kallista.Cclass = CharClass.bard;
+        Kallista.strenght = 12;
+        Kallista.level = 17;
+        Kallista.life = 172.0f;
+
+        Debug.Log("Ficha da Kallista, struct version: " + Kallista.name + " raça: " + Kallista.race + " Classe: " + Kallista.Cclass);
+
+        Charactersheet Alice = Initializecharacter("Alice", 10, 20, 72.0f, CharRaces.elf, CharClass.sorcerer);
+        Debug.Log("Ficha da Alice, função version: " + Alice.name + " força " +  Alice.strenght + " nivel " + Alice.level + " raça " + Alice.race + " classe" + Alice.Cclass);
+
+        float dano = UnityEngine.Random.Range(1.0f, 20.0f);
+        float Alicefull = Alice.life;
+        Alice.life -= dano;
+        float Alicepostdmg = Alice.life;
+        Debug.Log($"{Alice.name} tomou {dano:F2} de dano, agora ela está com {Alicepostdmg:F2} de vida");
+        // atribuição de personagem usando só struct
+
+
         InventarioItem[] Estoque = new InventarioItem[8];
         Estoque[0] = new InventarioItem { name = "Adaga Enferrujada", weight = 0.8f, price = 8.5f, used = 65.0f };
         Estoque[1] = new InventarioItem { name = "Espada Longa de Aço", weight = 3.2f, price = 45.0f, used = 10.0f };
@@ -47,4 +95,6 @@ public class funçãocomstruct : MonoBehaviour
         Estoque.resaleprice = Promocao;
         return Estoque;
     }
+
 }
+

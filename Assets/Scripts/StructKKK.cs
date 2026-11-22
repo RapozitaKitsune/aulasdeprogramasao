@@ -34,6 +34,7 @@ public class StructKKK : MonoBehaviour
         Potion.name = "Poção de Cura";
         Potion.price = 160f;
         Potion.amount = 12;
+        Potion.Itemtype = ItemType.Consumable;
         Debug.Log("Item: " + Potion.name + " preço: " + Potion.price + " Quantidade no inventário: " + Potion.amount);
 
         //escudo
