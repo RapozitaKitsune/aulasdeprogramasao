@@ -9,11 +9,9 @@ public class treinofunçao : MonoBehaviour
         tiefling,
         halfelf,
         githyanki
-
     }
 
-    public enum CharClass { bard, warlock, fighter, sorcerer, druid, rogue, ranger }
-
+    public enum CharClass { bard, warlock, fighter, sorcerer, druid, rogue, ranger, cleric }
     public struct Charactersheet
     {
         public string name;
@@ -39,7 +37,6 @@ public class treinofunçao : MonoBehaviour
             public int intel;
             public int chr;
         }
-
         characterattributes calculetotalstats(int str, int dex, int smart, int charisma)
         {
             characterattributes totalstat = new characterattributes();
@@ -52,6 +49,7 @@ public class treinofunçao : MonoBehaviour
         }
     Charactersheet LevelUp(Charactersheet character)
     {
+        character.name = "Lumine";
         character.level += 1;
         character.strenght += 2;
         character.life += 10;
@@ -86,6 +84,25 @@ public class treinofunçao : MonoBehaviour
         float mediastats = (somastatus.str + somastatus.dex + somastatus.intel + somastatus.chr) / 4f;
 
         Debug.Log("soma dos atributos: " + total+ " media dos atributos: " + mediastats);
+
+        Charactersheet[] Party = new Charactersheet[4];
+        Party[0] = new Charactersheet { name = "Kallista", level = 12, Cclass = CharClass.bard, race = CharRaces.tiefling };
+        Party[1] = new Charactersheet { name = "Alice", level = 18, Cclass = CharClass.sorcerer, race = CharRaces.elf };
+        Party[2] = new Charactersheet { name = "Lumine", level = 5, Cclass = CharClass.cleric, race = CharRaces.elf };
+        Party[3] = new Charactersheet { name = "Luna", level = 3, Cclass = CharClass.warlock, race = CharRaces.human };
+        for(int a = 0; a < Party.Length; a++)
+        {
+            Party[a] = NewLevel(Party[a]);
+            Debug.Log(Party[a].name + " subiu para o nivel " + Party[a].level);
+        }
+    }
+
+    Charactersheet NewLevel(Charactersheet Party)
+    {
+        int LvlUp = Party.level +1;
+        Party.level = LvlUp;
+
+        return Party;
     }
 
     // Update is called once per frame
