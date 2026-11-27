@@ -10,11 +10,22 @@ public class revisãoprovafinal : MonoBehaviour
         public float wear;
         public float resaleprice;
     }
-    segundamao Desconto(segundamao Estoque)
+        segundamao Desconto(segundamao Estoque)
+        {
+          float finalprice = Estoque.price * (1 - Estoque.wear / 100);
+          Estoque.resaleprice = finalprice;
+          return Estoque;
+        }
+
+    public enum ProofType { depoimento, pericia, documento, fisica, digital }
+
+    public struct EvidenceSort
     {
-        float finalprice = Estoque.price * (1 - Estoque.wear / 100);
-        Estoque.resaleprice = finalprice;
-        return Estoque;
+        public string desc;
+        public float reliability;
+        public ProofType prooftype;
+        public bool isverified;
+
     }
     void Start()
     {
@@ -30,8 +41,34 @@ public class revisãoprovafinal : MonoBehaviour
         for(int i = 0; i < Estoque.Length; i++)
         {
             Estoque[i] = Desconto(Estoque[i]);
-            Debug.Log(Estoque[i].name + "será revendido por " + Estoque[i].resaleprice);
+            Debug.Log(Estoque[i].name + " que pesa: " + Estoque[i].weight + " será revendido por " + Estoque[i].resaleprice);
         }
+        EvidenceSort[] Listaprovas = new EvidenceSort[5];
+        Listaprovas[0] = new EvidenceSort { desc = "depoimento de um parente", reliability = 43.0f, prooftype = ProofType.depoimento, isverified = false };
+        Listaprovas[1] = new EvidenceSort { desc = "Carta enviada pela mãe da vitima", reliability = 75.0f, prooftype = ProofType.documento, isverified = false };
+        Listaprovas[2] = new EvidenceSort { desc = "Faca ensanguentada", reliability = 100.0f, prooftype = ProofType.fisica, isverified = false };
+        Listaprovas[3] = new EvidenceSort { desc = "gravação das câmeras de segurança", reliability = 54.7f, prooftype = ProofType.digital, isverified = false  };
+        Listaprovas[4] = new EvidenceSort { desc = "Laudo de análise de impressões digitais", reliability = 82.0f, prooftype = ProofType.pericia, isverified = false };
+        for(int b = 0; b < Listaprovas.Length; b++)
+        {
+            bool isverified = UnityEngine.Random.Range(0, 2) == 1;
+            Listaprovas[b].isverified = isverified;
+
+            if(isverified == true)
+            {
+                Debug.Log("A pista " + Listaprovas[b].desc + " é confiável");
+            }
+            else
+            {
+                Debug.Log("A pista " + Listaprovas[b].desc + " não é confiável");
+            }
+        }
+
+        EvidenceSort ultimafoto = new EvidenceSort();
+        ultimafoto.desc = "última foto postada pela vítima em suas redes sociais";
+        ultimafoto.reliability = 35.0f;
+        ultimafoto.prooftype = ProofType.digital;
+        ultimafoto.isverified = false;
 
     }
 
